@@ -1619,7 +1619,7 @@ git push       # Try again
 - ❌ Don't mix unrelated changes
 - ❌ Don't use vague messages
 
-**📖 See COMMIT_GUIDE.md for detailed examples and guidelines**
+**📖 See COMMITS.md for commit format. Use `npm run commit` for interactive helper.**
 
 ## Questions?
 

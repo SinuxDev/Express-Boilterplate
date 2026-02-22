@@ -44,39 +44,33 @@ This project follows a **clean, layered architecture**:
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed architecture documentation.
 
-## Getting Started
+## 🚀 Quick Start
 
-### Prerequisites
+**For detailed setup instructions, see [GETTING_STARTED.md](./GETTING_STARTED.md)**
 
-- Node.js (v18 or higher)
-- MongoDB (v6 or higher)
-- npm or yarn
+### Option 1: New Project from Boilerplate
 
-### Installation
+```bash
+# Run automated setup script
+./setup-new-project.sh my-new-project
+cd my-new-project
+cp .env.example .env
+# Edit .env with your settings
+npm run dev
+```
 
-1. Clone the repository
+### Option 2: Clone and Run
+
 ```bash
 git clone <repository-url>
 cd Sinux-Boilerplate
-```
-
-2. Install dependencies
-```bash
 npm install
-```
-
-3. Create environment file
-```bash
 cp .env.example .env
+# Edit .env with your settings
+npm run dev
 ```
 
-4. Update `.env` with your configuration
-```env
-NODE_ENV=development
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/sinux-boilerplate
-JWT_SECRET=your-secret-key
-```
+**📖 See [GETTING_STARTED.md](./GETTING_STARTED.md) for complete step-by-step guide**
 
 5. Start MongoDB
 ```bash
@@ -261,7 +255,7 @@ git commit -m "fix(validation): correct email regex"
 git commit -m "docs: update API documentation"
 ```
 
-See [COMMIT_GUIDE.md](COMMIT_GUIDE.md) for detailed guidelines or [COMMIT_QUICK_REFERENCE.md](COMMIT_QUICK_REFERENCE.md) for a quick reference.
+See [COMMITS.md](COMMITS.md) for commit format. Use `npm run commit` for interactive helper.
 
 ### Setup Husky
 
@@ -276,18 +270,16 @@ npm run prepare
 3. Husky will automatically run checks on commit/push
 4. Submit a pull request
 
-## Documentation
+## 📚 Documentation
 
-- [Architecture Guide](ARCHITECTURE.md) - Detailed architecture documentation
-- [Deployment Guide](DEPLOYMENT.md) - AWS Lightsail deployment with PM2
-- [Upload Usage Guide](UPLOAD_USAGE.md) - Reusable file upload system guide
-- [Validation Guide](VALIDATION_GUIDE.md) - Clean validation patterns
-- [Commit Guide](COMMIT_GUIDE.md) - Git commit and push guidelines (detailed)
-- [Commit Quick Reference](COMMIT_QUICK_REFERENCE.md) - Quick commit format reference
-- [AI Development Guide](AGENTS.md) - Guidelines for AI-assisted development
-- [AI Prompts](AI_PROMPTS.md) - Useful prompts for AI tools
-- [Contributing Guide](CONTRIBUTING.md) - How to contribute to this project
-- [Boilerplate Guide](BOILERPLATE_GUIDE.md) - How to use this as a boilerplate
+**[DOCS.md](./DOCS.md)** - Documentation index
+
+**Quick Links:**
+- [GETTING_STARTED.md](./GETTING_STARTED.md) - Setup guide
+- [ARCHITECTURE.md](./ARCHITECTURE.md) - Architecture
+- [AGENTS.md](./AGENTS.md) - Development guidelines
+- [COMMITS.md](./COMMITS.md) - Commit format
+- [DEPLOYMENT.md](./DEPLOYMENT.md) - Deployment
 
 ## 🎯 Using as Boilerplate
 

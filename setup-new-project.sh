@@ -150,12 +150,11 @@ npm start
 
 ## Documentation
 
-- [Architecture Guide](ARCHITECTURE.md)
-- [Deployment Guide](DEPLOYMENT.md)
-- [Validation Guide](VALIDATION_GUIDE.md)
-- [Commit Guide](COMMIT_GUIDE.md)
-- [Upload Guide](UPLOAD_USAGE.md)
-- [AI Development Guide](AGENTS.md)
+- [Getting Started Guide](GETTING_STARTED.md) - Complete setup guide
+- [Architecture Guide](ARCHITECTURE.md) - Architecture details
+- [Deployment Guide](DEPLOYMENT.md) - Production deployment
+- [Commits](COMMITS.md) - Commit format
+- [AI Development Guide](AGENTS.md) - AI assistant guidelines
 
 ## Tech Stack
 
@@ -183,9 +182,9 @@ echo -e "   3. ${YELLOW}npm run dev${NC} - Start development server"
 echo -e "   4. ${YELLOW}curl http://localhost:5000/health${NC} - Test the API"
 echo ""
 echo -e "${BLUE}📚 Documentation:${NC}"
+echo -e "   - Read ${YELLOW}GETTING_STARTED.md${NC} for complete setup guide"
 echo -e "   - Read ${YELLOW}AGENTS.md${NC} for development guidelines"
 echo -e "   - Read ${YELLOW}ARCHITECTURE.md${NC} for architecture details"
-echo -e "   - Read ${YELLOW}COMMIT_GUIDE.md${NC} for git commit best practices"
-echo -e "   - Read ${YELLOW}VALIDATION_GUIDE.md${NC} for validation patterns"
+echo -e "   - Read ${YELLOW}COMMITS.md${NC} for commit format"
 echo ""
 echo -e "${GREEN}Happy coding! 🚀${NC}"
