@@ -242,10 +242,26 @@ curl -X POST http://localhost:5000/api/v1/upload/multiple \
 
 ## Git Hooks (Husky)
 
-This project uses Husky for git hooks:
+This project uses Husky for automated git hooks:
 
 - **pre-commit**: Runs lint-staged (ESLint + Prettier on staged files)
+- **commit-msg**: Validates commit message format (Conventional Commits)
 - **pre-push**: Runs linting and build to ensure code quality
+
+### Commit Message Format
+
+All commits must follow the Conventional Commits specification:
+
+```bash
+<type>(<scope>): <subject>
+
+# Examples:
+git commit -m "feat(auth): add JWT refresh token"
+git commit -m "fix(validation): correct email regex"
+git commit -m "docs: update API documentation"
+```
+
+See [COMMIT_GUIDE.md](COMMIT_GUIDE.md) for detailed guidelines or [COMMIT_QUICK_REFERENCE.md](COMMIT_QUICK_REFERENCE.md) for a quick reference.
 
 ### Setup Husky
 
@@ -266,9 +282,12 @@ npm run prepare
 - [Deployment Guide](DEPLOYMENT.md) - AWS Lightsail deployment with PM2
 - [Upload Usage Guide](UPLOAD_USAGE.md) - Reusable file upload system guide
 - [Validation Guide](VALIDATION_GUIDE.md) - Clean validation patterns
+- [Commit Guide](COMMIT_GUIDE.md) - Git commit and push guidelines (detailed)
+- [Commit Quick Reference](COMMIT_QUICK_REFERENCE.md) - Quick commit format reference
 - [AI Development Guide](AGENTS.md) - Guidelines for AI-assisted development
 - [AI Prompts](AI_PROMPTS.md) - Useful prompts for AI tools
 - [Contributing Guide](CONTRIBUTING.md) - How to contribute to this project
+- [Boilerplate Guide](BOILERPLATE_GUIDE.md) - How to use this as a boilerplate
 
 ## 🎯 Using as Boilerplate
 

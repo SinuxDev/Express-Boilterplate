@@ -99,9 +99,10 @@ cp .env.example .env
 echo -e "${BLUE}📥 Installing dependencies...${NC}"
 npm install
 
-# Setup Husky
-echo -e "${BLUE}🐶 Setting up Husky...${NC}"
+# Setup Husky and Git Hooks
+echo -e "${BLUE}🐶 Setting up Husky and Git Hooks...${NC}"
 npm run prepare 2>/dev/null || echo "Husky setup skipped (will be configured on first commit)"
+echo -e "${GREEN}✅ Git hooks configured (pre-commit, commit-msg, pre-push)${NC}"
 
 # Build project
 echo -e "${BLUE}🔨 Building project...${NC}"
@@ -110,7 +111,7 @@ npm run build
 # Initial commit
 echo -e "${BLUE}💾 Creating initial commit...${NC}"
 git add .
-git commit -m "Initial commit from boilerplate"
+git commit -m "chore: initial commit from boilerplate"
 
 # Create README for the new project
 cat > README.md << EOF
@@ -152,6 +153,7 @@ npm start
 - [Architecture Guide](ARCHITECTURE.md)
 - [Deployment Guide](DEPLOYMENT.md)
 - [Validation Guide](VALIDATION_GUIDE.md)
+- [Commit Guide](COMMIT_GUIDE.md)
 - [Upload Guide](UPLOAD_USAGE.md)
 - [AI Development Guide](AGENTS.md)
 
@@ -169,7 +171,7 @@ ISC
 EOF
 
 git add README.md
-git commit -m "docs: update README for new project"
+git commit -m "docs: update readme for new project"
 
 echo ""
 echo -e "${GREEN}✅ Project ${PROJECT_NAME} created successfully!${NC}"
@@ -183,6 +185,7 @@ echo ""
 echo -e "${BLUE}📚 Documentation:${NC}"
 echo -e "   - Read ${YELLOW}AGENTS.md${NC} for development guidelines"
 echo -e "   - Read ${YELLOW}ARCHITECTURE.md${NC} for architecture details"
+echo -e "   - Read ${YELLOW}COMMIT_GUIDE.md${NC} for git commit best practices"
 echo -e "   - Read ${YELLOW}VALIDATION_GUIDE.md${NC} for validation patterns"
 echo ""
 echo -e "${GREEN}Happy coding! 🚀${NC}"

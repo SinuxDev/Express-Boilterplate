@@ -1490,6 +1490,137 @@ Before submitting code, ask yourself:
 - [ ] Endpoints tested manually
 - [ ] No console warnings or errors
 
+## Git Workflow & Commit Guidelines
+
+### Commit Message Format (MANDATORY)
+
+This project uses **Conventional Commits** with automated validation via **commitlint**.
+
+#### Format
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+#### Rules (Enforced by commitlint)
+- ✅ Type is required and must be lowercase
+- ✅ Subject is required and must be lowercase
+- ✅ Subject must not end with a period
+- ✅ Header max 72 characters
+- ✅ Use imperative mood: "add" not "added"
+
+#### Types
+| Type | When to Use | Example |
+|------|-------------|---------|
+| `feat` | New feature | `feat(auth): add JWT refresh token` |
+| `fix` | Bug fix | `fix(validation): correct email regex` |
+| `docs` | Documentation only | `docs: update API guide` |
+| `style` | Code formatting | `style: format with prettier` |
+| `refactor` | Code restructuring | `refactor(service): extract common logic` |
+| `perf` | Performance improvement | `perf(db): add indexes` |
+| `test` | Adding/updating tests | `test(user): add service tests` |
+| `build` | Build system changes | `build: update dependencies` |
+| `ci` | CI/CD changes | `ci: add GitHub Actions` |
+| `chore` | Maintenance tasks | `chore: update gitignore` |
+| `revert` | Revert previous commit | `revert: revert feat(auth)` |
+
+#### Examples
+```bash
+# ✅ Good
+git commit -m "feat(auth): add password reset functionality"
+git commit -m "fix(user): resolve email validation bug"
+git commit -m "docs: update installation instructions"
+git commit -m "refactor(validation): move schemas to separate files"
+
+# ❌ Bad - Will be rejected by commitlint
+git commit -m "Added new feature"        # Wrong tense, no type
+git commit -m "fix: Fixed bug."          # Period at end, wrong tense
+git commit -m "FEAT: Add feature"        # Uppercase
+git commit -m "update files"             # No type, vague
+```
+
+#### Breaking Changes
+Mark breaking changes with `!` or `BREAKING CHANGE:` footer:
+```bash
+feat(api)!: redesign user endpoints
+
+BREAKING CHANGE: User API endpoints moved to /api/v2/users
+```
+
+### Git Hooks (Automated)
+
+#### Pre-commit Hook
+**Runs before commit is created**
+- ✅ Lints staged files with ESLint
+- ✅ Formats code with Prettier
+- ✅ Auto-fixes issues when possible
+
+#### Commit-msg Hook
+**Runs after commit message is entered**
+- ✅ Validates commit message format
+- ✅ Rejects messages that don't follow Conventional Commits
+- ✅ Provides helpful error messages
+
+#### Pre-push Hook
+**Runs before pushing to remote**
+- ✅ Runs full ESLint check
+- ✅ Runs TypeScript build (`npm run build`)
+- ✅ Prevents pushing broken code
+
+### Workflow Example
+```bash
+# 1. Make changes
+# ... edit files ...
+
+# 2. Stage changes
+git add .
+
+# 3. Commit (hooks run automatically)
+git commit -m "feat(user): add profile endpoint"
+# → Pre-commit: Lints & formats
+# → Commit-msg: Validates format
+
+# 4. Push (hook runs automatically)
+git push origin feature/user-profile
+# → Pre-push: Lints & builds
+
+# ✅ All checks passed! Code is pushed.
+```
+
+### If Hooks Fail
+
+#### Commit-msg Failed
+```bash
+# Error: Invalid commit message format
+# Fix: Use correct format
+git commit -m "feat(scope): add feature description"
+```
+
+#### Pre-push Failed
+```bash
+# Error: Build failed
+# Fix: Run build locally and fix errors
+npm run build
+# Fix TypeScript errors
+npm run build  # Verify
+git push       # Try again
+```
+
+### Best Practices
+- ✅ Use imperative mood: "add" not "added"
+- ✅ Be specific: "add user login" not "add stuff"
+- ✅ Keep subject under 72 characters
+- ✅ Reference issues: "Closes #123"
+- ✅ Test before committing
+- ❌ Don't commit broken code
+- ❌ Don't mix unrelated changes
+- ❌ Don't use vague messages
+
+**📖 See COMMIT_GUIDE.md for detailed examples and guidelines**
+
 ## Questions?
 
 When unsure about implementation:
